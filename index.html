@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arabic 2 — KIU | Arabic Grammar Made Easy (Book One)</title>
+<meta name="description" content="Interactive study site for Arabic 2 (Knowledge International University) based on Arabic Grammar Made Easy by Dr. Abu Ameenah Bilal Philips." />
+<style>
+  :root{
+    /* Pistachio palette */
+    --pistachio:#93C572;
+    --pistachio-light:#E8F3DC;
+    --pistachio-soft:#F3F8EC;
+    --pistachio-dark:#5E8C3E;
+    --pistachio-deep:#3F6B28;
+
+    --navy:#0b1f4b;
+    --green:var(--pistachio-dark);
+    --green-dark:var(--pistachio-deep);
+    --bg:var(--pistachio-soft);
+    --card:#ffffff;
+    --ink:#1c2430;
+    --muted:#5b6675;
+    --border:#CFE0BC;
+    --accent:var(--pistachio-light);
+    --radius:14px;
+    --shadow:0 4px 18px rgba(11,31,75,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  a{color:var(--pistachio-dark)}
+  /* ---------- Header ---------- */
+  header.site{
+    background:linear-gradient(135deg,var(--navy),#13306e);
+    color:#fff;
+    padding:1.1rem 1.25rem;
+    position:sticky; top:0; z-index:50;
+    box-shadow:0 2px 14px rgba(0,0,0,.18);
+  }
+  .header-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; gap:.9rem; flex-wrap:wrap;
+  }
+  .logo{
+    width:44px;height:44px;border-radius:50%;
+    background:#fff; display:grid;place-items:center;
+    font-weight:800; color:var(--navy); font-size:.72rem;
+    overflow:hidden; flex:0 0 auto;
+  }
+  .logo img{width:100%;height:100%;object-fit:contain}
+  .brand h1{font-size:1.05rem;margin:0;letter-spacing:.3px}
+  .brand p{margin:0;font-size:.78rem;opacity:.85}
+  .header-actions{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap}
+  .btn{
+    border:0;cursor:pointer;border-radius:999px;
+    padding:.55rem 1rem;font-size:.85rem;font-weight:600;
+    background:var(--pistachio);color:#1c2a12;transition:.18s;
+  }
+  .btn:hover{background:var(--pistachio-dark);color:#fff}
+  .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .btn.ghost:hover{background:rgba(255,255,255,.22);color:#fff}
+  /* ---------- Layout ---------- */
+  .layout{
+    max-width:1180px;margin:0 auto;padding:1.25rem;
+    display:grid;grid-template-columns:280px 1fr;gap:1.25rem;
+    align-items:start;
+  }
+  /* ---------- Sidebar ---------- */
+  aside{
+    position:sticky; top:86px;
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:.85rem;max-height:calc(100vh - 110px);overflow:auto;
+  }
+  aside h2{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:.4rem .4rem .6rem}
+  .lesson-nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25rem}
+  .lesson-nav button{
+    width:100%;text-align:left;border:0;background:transparent;
+    padding:.6rem .7rem;border-radius:10px;cursor:pointer;
+    font-size:.9rem;color:var(--ink);display:flex;gap:.55rem;align-items:center;
+    transition:.15s;
+  }
+  .lesson-nav button:hover{background:var(--pistachio-light)}
+  .lesson-nav button.active{background:var(--navy);color:#fff}
+  .lesson-nav .num{
+    width:26px;height:26px;border-radius:50%;background:var(--pistachio-light);
+    color:var(--pistachio-deep);display:grid;place-items:center;font-size:.75rem;font-weight:700;flex:0 0 auto;
+  }
+  .lesson-nav button.active .num{background:var(--pistachio);color:#1c2a12}
+  .progress-wrap{margin-top:.8rem;padding:.7rem;background:var(--pistachio-light);border-radius:10px}
+  .progress-wrap label{font-size:.75rem;color:var(--pistachio-deep);display:block;margin-bottom:.35rem}
+  .bar{height:8px;background:#d6e2cc;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--pistachio-dark);transition:width .4s}
+  /* ---------- Main ---------- */
+  main{min-width:0}
+  .hero{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:1.2rem 1.35rem;margin-bottom:1.1rem;
+  }
+  .hero h2{margin:.1rem 0 .35rem;font-size:1.35rem;color:var(--navy)}
+  .hero .arabic-title{font-size:1.6rem;color:var(--pistachio-deep);font-weight:700}
+  .hero p{margin:.35rem 0 0;color:var(--muted);font-size:.93rem}
+  .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 .75rem}
+  .tabs button{
+    border:1px solid var(--border);background:#fff;border-radius:999px;
+    padding:.45rem .95rem;font-size:.85rem;cursor:pointer;color:var(--muted);
+    font-weight:600;transition:.15s;
+  }
+  .tabs button:hover{border-color:var(--pistachio);color:var(--pistachio-deep)}
+  .tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:1rem 1.15rem;margin-bottom:.9rem;
+  }
+  .card h3{margin:.1rem 0 .5rem;font-size:1.02rem;color:var(--navy)}
+  .card h4{margin:.9rem 0 .35rem;font-size:.92rem;color:var(--pistachio-deep)}
+  .card p,.card li{font-size:.92rem}
+  .arabic{
+    font-family:"Traditional Arabic","Amiri","Scheherazade New","Geeza Pro","Segoe UI",serif;
+    font-size:1.5rem;line-height:1.9;direction:rtl;unicode-bidi:plaintext;
+    color:var(--navy);
+  }
+  .example{
+    background:var(--pistachio-light);border-left:4px solid var(--pistachio);
+    border-radius:10px;padding:.7rem .9rem;margin:.6rem 0;
+  }
+  .example .arabic{font-size:1.45rem}
+  .example .translit{font-style:italic;color:var(--muted);font-size:.85rem}
+  .example .english{font-size:.9rem;color:var(--ink)}
+  /* Vocabulary grid */
+  .vocab-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem;
+  }
+  .vocab{
+    border:1px solid var(--border);border-radius:12px;padding:.7rem .8rem;background:#fff;
+    display:flex;flex-direction:column;gap:.15rem;transition:.15s;
+  }
+  .vocab:hover{border-color:var(--pistachio);box-shadow:0 4px 12px rgba(147,197,114,.28)}
+  .vocab .ar{font-family:"Traditional Arabic","Amiri","Scheherazade New","Geeza Pro",serif;
+    font-size:1.45rem;direction:rtl;color:var(--navy);font-weight:700}
+  .vocab .tr{font-style:italic;color:var(--muted);font-size:.78rem}
+  .vocab .en{font-size:.9rem;font-weight:600}
+  /* Drills */
+  .drill{
+    border:1px solid var(--border);border-radius:12px;padding:.75rem .9rem;margin:.55rem 0;
+    background:#fff;
+  }
+  .drill .q{font-weight:600;font-size:.92rem;margin-bottom:.25rem}
+  .drill .a{display:none;margin-top:.45rem;padding-top:.45rem;border-top:1px dashed var(--border)}
+  .drill .a.show{display:block}
+  .reveal{
+    border:1px dashed var(--pistachio-dark);background:transparent;color:var(--pistachio-deep);
+    border-radius:999px;padding:.3rem .8rem;font-size:.78rem;cursor:pointer;font-weight:600;
+  }
+  .reveal:hover{background:var(--pistachio-light)}
+  /* Grammar note */
+  .note{
+    background:#FFF8E1;border:1px solid #F1DFA8;border-left:4px solid #D9A520;
+    border-radius:10px;padding:.7rem .9rem;font-size:.88rem;margin:.6rem 0;
+  }
+  .note strong{color:#8A6400}
+  /* Footer */
+  footer.site{
+    max-width:1180px;margin:2rem auto 1rem;padding:1rem 1.25rem;
+    color:var(--muted);font-size:.8rem;text-align:center;
+  }
+  footer.site a{color:var(--pistachio-deep)}
+  /* Responsive */
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;max-height:none}
+    .lesson-nav{flex-direction:row;flex-wrap:wrap}
+    .lesson-nav button{width:auto}
+  }
+  @media (max-width:520px){
+    .brand h1{font-size:.95rem}
+    .header-actions{width:100%;margin-left:0}
+    .header-actions .btn{flex:1;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site">
+  <div class="header-inner">
+    <div class="logo">
+      <img src="assets/kiu-logo.png" alt="KIU logo"
+           onerror="this.style.display='none';this.parentElement.textContent='KIU'">
+    </div>
+    <div class="brand">
+      <h1>Arabic 2 — Knowledge International University</h1>
+      <p>Arabic Grammar Made Easy (Book One) · Dr. Abu Ameenah Bilal Philips</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn ghost" id="btnRandom">🎲 Random word</button>
+      <button class="btn" id="btnReset">↺ Reset progress</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= LAYOUT ================= -->
+<div class="layout">
+
+  <!-- ---------- SIDEBAR ---------- -->
+  <aside>
+    <h2>Lessons</h2>
+    <ul class="lesson-nav" id="lessonNav"></ul>
+    <div class="progress-wrap">
+      <label>Study progress <span id="progressText">0%</span></label>
+      <div class="bar"><i id="progressBar"></i></div>
+    </div>
+  </aside>
+
+  <!-- ---------- MAIN ---------- -->
+  <main>
+    <section class="hero">
+      <div class="arabic-title" id="heroAr">الدرس الأول</div>
+      <h2 id="heroTitle">Lesson One — في (fee)</h2>
+      <p id="heroSub">The most frequently used word in Arabic is the preposition <strong>في</strong> ("in").</p>
+    </section>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="vocab" class="active">📚 Vocabulary</button>
+      <button data-tab="grammar">📖 Grammar</button>
+      <button data-tab="drills">🗣️ Drills</button>
+      <button data-tab="examples">✍️ Examples</button>
+    </div>
+
+    <div id="panel-vocab" class="panel active"></div>
+    <div id="panel-grammar" class="panel"></div>
+    <div id="panel-drills" class="panel"></div>
+    <div id="panel-examples" class="panel"></div>
+  </main>
+</div>
+
+<footer class="site">
+  Based on <em>Arabic Grammar Made Easy (Book One)</em> by Dr. Abu Ameenah Bilal Philips —
+  © Knowledge International University · <a href="http://www.kiu.com.sa" target="_blank" rel="noopener">kiu.com.sa</a>.
+  Built as a study aid for GitHub Pages.
+</footer>
+
+<!-- ================= APP DATA ================= -->
+<script>
+const LESSONS = [
+  {
+    id: 1,
+    ar: "الدرس الأول",
+    title: "Lesson One — في (fee)",
+    sub: 'The preposition <strong>في</strong> means "in" and is the most frequently used word in Arabic.',
+    vocab: [
+      {ar:"أَنَا", tr:"ana", en:"I"},
+      {ar:"نَحْنُ", tr:"nahnu", en:"we"},
+      {ar:"بَيْتٌ", tr:"baytun", en:"a house / home"},
+      {ar:"بُيُوتٌ", tr:"buyootun", en:"houses / homes"},
+      {ar:"أَنْتَ", tr:"anta", en:"you (m.)"},
+      {ar:"أَنْتُمْ", tr:"antum", en:"you (m. pl.)"},
+      {ar:"أَنْتِ", tr:"anti", en:"you (f.)"},
+      {ar:"أَنْتُنَّ", tr:"antunna", en:"you (f. pl.)"},
+      {ar:"فَصْلٌ", tr:"faslun", en:"a class / classroom"},
+      {ar:"فُصُولٌ", tr:"fusoolun", en:"classes / classrooms"},
+      {ar:"لَا", tr:"laa", en:"no"},
+      {ar:"نَعَمْ", tr:"na'am", en:"yes"},
+      {ar:"مُحَمَّدٌ", tr:"Muhammadun", en:"Muhammad (proper noun)"},
+      {ar:"خَالِدٌ", tr:"Khaalidun", en:"Khaalid (proper noun)"},
+      {ar:"طَالِبٌ", tr:"taalibun", en:"student (m.)"},
+      {ar:"طُلَّابٌ", tr:"tullaabun", en:"students"},
+      {ar:"مُدَرِّسٌ", tr:"mudarrisun", en:"teacher (m.)"},
+      {ar:"مُدَرِّسُونَ", tr:"mudarrisoona", en:"teachers"},
+      {ar:"أَيْنَ", tr:"ayna", en:"where?"},
+      {ar:"هَلْ", tr:"hal", en:"question particle (yes/no)"}
+    ],
+    grammar: [
+      {
+        title:"A. The Indefinite Article (tanween)",
+        html:`<p>English "a / an" is not written as a separate word in Arabic. Instead it is shown by <strong>doubling the last vowel</strong> — called <span class="arabic">تَنْوِين</span> <em>tanween</em> (nunation). In pronunciation it adds an "n" to the final vowel.</p>
+        <div class="example"><div class="arabic">بَيْتٌ</div><div class="translit">baytun</div><div class="english">a house / home</div></div>
+        <p>Plurals also take tanween to show indefiniteness:</p>
+        <div class="example"><div class="arabic">بُيُوتٌ</div><div class="translit">buyootun</div><div class="english">houses / homes</div></div>
+        <div class="note"><strong>Note:</strong> When pausing on a word, the final vowel and tanween are dropped — <span class="arabic">بَيْتٌ</span> is pronounced <em>bayt</em>.</div>`
+      },
+      {
+        title:"B. The Genitive Case",
+        html:`<p>When a preposition such as <span class="arabic">فِي</span> precedes a noun, the noun enters the <strong>genitive case</strong> (<span class="arabic">مَجْرُور</span>). The final <em>dammah</em> changes to a <em>kasrah</em>; the double dammah changes to a double kasrah.</p>
+        <div class="example"><div class="arabic">أَنَا فِي بَيْتٍ</div><div class="translit">ana fee baytin</div><div class="english">I am in a house.</div></div>`
+      },
+      {
+        title:'C. The Verb "to be"',
+        html:`<p>There is no present-tense "am / is / are" in this construction. Literally the sentence is "I in a home", but it is a complete sentence meaning "I am in a home".</p>`
+      },
+      {
+        title:"D. The Definite Article (الـ)",
+        html:`<p>The definite article "the" is the prefix <span class="arabic">الـ</span> (<em>al-</em>), and tanween is deleted when it is added.</p>
+        <div class="example"><div class="arabic">أَنَا فِي الْبَيْتِ</div><div class="translit">ana fil-bayti</div><div class="english">I am in the house.</div></div>
+        <div class="note"><strong>Important:</strong> Never say <em>ana fil-baytin</em> or <em>ana fee baytun</em>. With <span class="arabic">الـ</span>, tanween must be deleted; without it, tanween must be present. After a preposition the noun must be genitive.</div>`
+      },
+      {
+        title:"E. Proper nouns & interrogatives",
+        html:`<p>Proper nouns like <span class="arabic">مُحَمَّدٌ</span> and <span class="arabic">خَالِدٌ</span> normally take tanween unless they have <span class="arabic">الـ</span>.</p>
+        <p>Questions can be formed by raising the voice at the end of a sentence, or by using interrogatives:</p>
+        <div class="example"><div class="arabic">أَيْنَ</div><div class="translit">ayna</div><div class="english">where?</div></div>
+        <div class="example"><div class="arabic">هَلْ</div><div class="translit">hal</div><div class="english">question particle (yes/no)</div></div>`
+      },
+      {
+        title:"F. Nominal sentence",
+        html:`<p>A sentence beginning with a noun or pronoun is a <strong>nominal sentence</strong> (<span class="arabic">جُمْلَةٌ اسْمِيَّة</span>). It has a subject (<span class="arabic">مُبْتَدَأ</span>) and a predicate (<span class="arabic">خَبَر</span>).</p>
+        <div class="example"><div class="arabic">أَنَا فِي الْبَيْتِ</div><div class="translit">ana fil-bayti</div><div class="english">I am in the house. (subject: ana · predicate: fil-bayti)</div></div>`
+      }
+    ],
+    drills: [
+      {q:"أَنْتَ فِي الْبَيْتِ؟", tr:"anta fil-bayti?", a:"نَعَمْ، أَنَا فِي الْبَيْتِ.", atr:"na'am, ana fil-bayti.", en:"Are you in the house? — Yes, I am in the house."},
+      {q:"أَنْتِ فِي بَيْتٍ؟", tr:"anti fee baytin?", a:"لَا، أَنَا فِي فَصْلٍ.", atr:"laa, ana fee faslin.", en:"Are you in a house? — No, I am in a classroom."},
+      {q:"أَنْتُمْ فِي فَصْلٍ؟", tr:"antum fee faslin?", a:"نَعَمْ، نَحْنُ فِي فَصْلٍ.", atr:"na'am, nahnu fee faslin.", en:"Are you in a classroom? — Yes, we are in a classroom."},
+      {q:"أَنْتِ فِي الْفَصْلِ؟", tr:"anti fil-fasli?", a:"لَا، أَنَا فِي الْبَيْتِ.", atr:"laa, ana fil-bayti.", en:"Are you in the classroom? — No, I am in the house."},
+      {q:"أَنْتُمْ فِي بُيُوتٍ؟", tr:"antum fee buyootin?", a:"لَا، نَحْنُ فِي فُصُولٍ.", atr:"laa, nahnu fee fusoolin.", en:"Are you in houses? — No, we are in classrooms."}
+    ],
+    examples: [
+      {ar:"أَنَا فِي بَيْتٍ", tr:"ana fee baytin", en:"I am in a house."},
+      {ar:"أَنَا فِي الْبَيْتِ", tr:"ana fil-bayti", en:"I am in the house."},
+      {ar:"هَلْ أَنْتَ فِي الْفَصْلِ؟", tr:"hal anta fil-fasli?", en:"Are you in the classroom?"},
+      {ar:"أَيْنَ الطَّالِبُ؟", tr:"ayna at-taalibu?", en:"Where is the student?"}
+    ]
+  },
+  {
+    id: 2,
+    ar: "الدرس الثاني",
+    title: "Lesson Two — مِنْ (min)",
+    sub: 'The preposition <strong>مِنْ</strong> means "from / of".',
+    vocab: [
+      {ar:"مِنْ", tr:"min", en:"from / of"},
+      {ar:"مَكَّةُ", tr:"Makkatu", en:"Makkah (f. proper noun)"},
+      {ar:"مَدِينَةٌ", tr:"madeenatun", en:"a city"},
+      {ar:"هُوَ", tr:"huwa", en:"he / it (m.)"},
+      {ar:"هِيَ", tr:"hiya", en:"she / it (f.)"},
+      {ar:"هُمْ", tr:"hum", en:"they (m.)"},
+      {ar:"هُنَّ", tr:"hunna", en:"they (f.)"},
+      {ar:"ـهُ", tr:"-hu", en:"his / him (attached pronoun)"},
+      {ar:"ـهَا", tr:"-haa", en:"her / hers"},
+      {ar:"ـهُمْ", tr:"-hum", en:"their"}
+    ],
+    grammar: [
+      {
+        title:"A. Preposition مِنْ (min)",
+        html:`<p><span class="arabic">مِنْ</span> means "from" or "of" and puts the following noun in the genitive case.</p>
+        <div class="example"><div class="arabic">أَنَا مِنْ مَكَّةَ</div><div class="translit">ana min Makkata</div><div class="english">I am from Makkah.</div></div>`
+      },
+      {
+        title:"B. Proper nouns (female)",
+        html:`<p>Feminine proper nouns such as <span class="arabic">مَكَّةُ</span> do not take tanween and are <strong>diptotes</strong> — in the genitive they take a <em>fathah</em> instead of a kasrah.</p>
+        <div class="example"><div class="arabic">مِنْ مَكَّةَ</div><div class="translit">min Makkata</div><div class="english">from Makkah</div></div>`
+      },
+      {
+        title:"C. Neuter pronoun",
+        html:`<p><span class="arabic">هُوَ</span> (huwa) and <span class="arabic">هِيَ</span> (hiya) mean "he/it" and "she/it" — they refer to masculine and feminine nouns respectively.</p>`
+      },
+      {
+        title:"D. Plural pronouns",
+        html:`<p><span class="arabic">هُمْ</span> (hum) = they (m.) · <span class="arabic">هُنَّ</span> (hunna) = they (f.)</p>`
+      },
+      {
+        title:"E. Attached personal pronouns",
+        html:`<p>Pronouns attach to nouns, prepositions and verbs as suffixes:</p>
+        <div class="example"><div class="arabic">بَيْتُهُ</div><div class="translit">baytuhu</div><div class="english">his house</div></div>
+        <div class="example"><div class="arabic">فِي بَيْتِهَا</div><div class="translit">fee baytihaa</div><div class="english">in her house</div></div>`
+      },
+      {
+        title:"F. Possessive pronouns",
+        html:`<p>The same suffixes express possession: <span class="arabic">ـهُ</span> his, <span class="arabic">ـهَا</span> her, <span class="arabic">ـهُمْ</span> their.</p>`
+      }
+    ],
+    drills: [
+      {q:"مِنْ أَيْنَ أَنْتَ؟", tr:"min ayna anta?", a:"أَنَا مِنْ مَكَّةَ.", atr:"ana min Makkata.", en:"Where are you from? — I am from Makkah."},
+      {q:"هَلْ هُوَ مِنْ مَدِينَةٍ؟", tr:"hal huwa min madeenatin?", a:"نَعَمْ، هُوَ مِنْ مَدِينَةٍ.", atr:"na'am, huwa min madeenatin.", en:"Is he from a city? — Yes, he is from a city."}
+    ],
+    examples: [
+      {ar:"أَنَا مِنْ مَكَّةَ", tr:"ana min Makkata", en:"I am from Makkah."},
+      {ar:"هِيَ فِي بَيْتِهَا", tr:"hiya fee baytihaa", en:"She is in her house."},
+      {ar:"هُمْ مِنْ مَدِينَةٍ", tr:"hum min madeenatin", en:"They are from a city."}
+    ]
+  },
+  {
+    id: 3,
+    ar: "الدرس الثالث",
+    title: "Lesson Three — عَلَى ('alaa)",
+    sub: 'The preposition <strong>عَلَى</strong> means "on / upon".',
+    vocab: [
+      {ar:"عَلَى", tr:"'alaa", en:"on / upon"},
+      {ar:"مَكْتَبٌ", tr:"maktabun", en:"a desk / office"},
+      {ar:"كُرْسِيٌّ", tr:"kursiyyun", en:"a chair"},
+      {ar:"كَبِيرٌ", tr:"kabeerun", en:"big"},
+      {ar:"صَغِيرٌ", tr:"sagheerun", en:"small"},
+      {ar:"جَدِيدٌ", tr:"jadeedun", en:"new"},
+      {ar:"قَدِيمٌ", tr:"qadeemun", en:"old"},
+      {ar:"طَالِبَاتٌ", tr:"taalibaatun", en:"female students"}
+    ],
+    grammar: [
+      {
+        title:"A. Preposition عَلَى",
+        html:`<div class="example"><div class="arabic">الْكِتَابُ عَلَى الْمَكْتَبِ</div><div class="translit">al-kitaabu 'alaa al-maktabi</div><div class="english">The book is on the desk.</div></div>`
+      },
+      {
+        title:"B. Genders",
+        html:`<p>Arabic nouns are masculine or feminine. Feminine nouns usually end in <span class="arabic">ة</span> (<em>taa marbootah</em>):</p>
+        <div class="example"><div class="arabic">مَدِينَةٌ</div><div class="translit">madeenatun</div><div class="english">a city (feminine)</div></div>`
+      },
+      {
+        title:"C. Plurals",
+        html:`<p>Plurals are either <strong>sound</strong> (regular) or <strong>broken</strong> (internal vowel change).</p>
+        <ul><li>Sound masculine: <span class="arabic">مُدَرِّسٌ → مُدَرِّسُونَ</span></li>
+        <li>Sound feminine: <span class="arabic">طَالِبَةٌ → طَالِبَاتٌ</span></li>
+        <li>Broken: <span class="arabic">بَيْتٌ → بُيُوتٌ</span></li></ul>`
+      },
+      {
+        title:"D. Adjectives",
+        html:`<p>An adjective follows the noun and agrees with it in gender, number and case:</p>
+        <div class="example"><div class="arabic">بَيْتٌ كَبِيرٌ</div><div class="translit">baytun kabeerun</div><div class="english">a big house</div></div>
+        <div class="example"><div class="arabic">مَدِينَةٌ كَبِيرَةٌ</div><div class="translit">madeenatun kabeeratun</div><div class="english">a big city</div></div>`
+      },
+      {
+        title:"E. Adjective predicate",
+        html:`<p>An adjective can be the predicate of a nominal sentence:</p>
+        <div class="example"><div class="arabic">الْبَيْتُ كَبِيرٌ</div><div class="translit">al-baytu kabeerun</div><div class="english">The house is big.</div></div>`
+      },
+      {
+        title:"F. Indefinite subject",
+        html:`<p>An indefinite subject normally comes <em>after</em> the predicate:</p>
+        <div class="example"><div class="arabic">فِي الْبَيْتِ رَجُلٌ</div><div class="translit">fil-bayti rajulun</div><div class="english">In the house is a man.</div></div>`
+      }
+    ],
+    drills: [
+      {q:"أَيْنَ الْكِتَابُ؟", tr:"ayna al-kitaabu?", a:"الْكِتَابُ عَلَى الْمَكْتَبِ.", atr:"al-kitaabu 'alaa al-maktabi.", en:"Where is the book? — The book is on the desk."},
+      {q:"هَلِ الْبَيْتُ كَبِيرٌ؟", tr:"hal al-baytu kabeerun?", a:"نَعَمْ، الْبَيْتُ كَبِيرٌ.", atr:"na'am, al-baytu kabeerun.", en:"Is the house big? — Yes, the house is big."}
+    ],
+    examples: [
+      {ar:"الْكِتَابُ عَلَى الْمَكْتَبِ", tr:"al-kitaabu 'alaa al-maktabi", en:"The book is on the desk."},
+      {ar:"الْبَيْتُ كَبِيرٌ", tr:"al-baytu kabeerun", en:"The house is big."},
+      {ar:"مَدِينَةٌ كَبِيرَةٌ", tr:"madeenatun kabeeratun", en:"a big city"}
+    ]
+  },
+  {
+    id: 4,
+    ar: "الدرس الرابع",
+    title: "Lesson Four — إِنَّ (inna)",
+    sub: 'The particle <strong>إِنَّ</strong> means "indeed / verily" and emphasises a nominal sentence.',
+    vocab: [
+      {ar:"إِنَّ", tr:"inna", en:"indeed / verily"},
+      {ar:"إِلَى", tr:"ilaa", en:"to / towards"},
+      {ar:"مُسْلِمٌ", tr:"muslimun", en:"a Muslim"},
+      {ar:"مُسْلِمَةٌ", tr:"muslimatun", en:"a Muslim woman"},
+      {ar:"مُسْلِمُونَ", tr:"muslimoona", en:"Muslims (m.)"},
+      {ar:"مُسْلِمَاتٌ", tr:"muslimaatun", en:"Muslims (f.)"},
+      {ar:"عَرَبِيٌّ", tr:"'arabiyyun", en:"Arabic / Arab (adj.)"}
+    ],
+    grammar: [
+      {
+        title:"A. إِنَّ in a nominal sentence",
+        html:`<p><span class="arabic">إِنَّ</span> enters a nominal sentence and makes the subject accusative (<em>ism inna</em>), while the predicate remains nominative (<em>khabar inna</em>).</p>
+        <div class="example"><div class="arabic">إِنَّ الْبَيْتَ كَبِيرٌ</div><div class="translit">inna al-bayta kabeerun</div><div class="english">Indeed, the house is big.</div></div>`
+      },
+      {
+        title:"B. Pronoun subject of إِنَّ",
+        html:`<div class="example"><div class="arabic">إِنَّهُ طَالِبٌ</div><div class="translit">innahu taalibun</div><div class="english">Indeed, he is a student.</div></div>`
+      },
+      {
+        title:"C. Indefinite subject of إِنَّ",
+        html:`<div class="example"><div class="arabic">إِنَّ فِي الْبَيْتِ رَجُلًا</div><div class="translit">inna fil-bayti rajulan</div><div class="english">Indeed, in the house is a man.</div></div>`
+      },
+      {
+        title:"D. Present participle",
+        html:`<p>The active participle (<em>ism faa'il</em>) describes the doer of an action: <span class="arabic">كَاتِبٌ</span> "writing / a writer".</p>`
+      },
+      {
+        title:"E. Preposition إِلَى (ilaa)",
+        html:`<div class="example"><div class="arabic">أَنَا ذَاهِبٌ إِلَى الْبَيْتِ</div><div class="translit">ana dhaahibun ilaa al-bayti</div><div class="english">I am going to the house.</div></div>`
+      },
+      {
+        title:"F. Relative adjective (nisbah)",
+        html:`<p>Adding <span class="arabic">ـيّ</span> forms a relative adjective: <span class="arabic">عَرَبِيٌّ</span> "Arabic".</p>`
+      },
+      {
+        title:"G. Idaafah (construct state)",
+        html:`<p>"X of Y" is expressed by placing the two nouns together; the first loses tanween and the second is genitive:</p>
+        <div class="example"><div class="arabic">بَيْتُ الْمُدَرِّسِ</div><div class="translit">baytu al-mudarrisi</div><div class="english">the teacher's house</div></div>`
+      }
+    ],
+    drills: [
+      {q:"هَلْ إِنَّهُ طَالِبٌ؟", tr:"hal innahu taalibun?", a:"نَعَمْ، إِنَّهُ طَالِبٌ.", atr:"na'am, innahu taalibun.", en:"Is he indeed a student? — Yes, he is a student."},
+      {q:"إِلَى أَيْنَ أَنْتَ ذَاهِبٌ؟", tr:"ilaa ayna anta dhaahibun?", a:"أَنَا ذَاهِبٌ إِلَى الْبَيْتِ.", atr:"ana dhaahibun ilaa al-bayti.", en:"Where are you going? — I am going to the house."}
+    ],
+    examples: [
+      {ar:"إِنَّ الْبَيْتَ كَبِيرٌ", tr:"inna al-bayta kabeerun", en:"Indeed, the house is big."},
+      {ar:"إِنَّهُ طَالِبٌ", tr:"innahu taalibun", en:"Indeed, he is a student."},
+      {ar:"بَيْتُ الْمُدَرِّسِ", tr:"baytu al-mudarrisi", en:"the teacher's house"}
+    ]
+  },
+  {
+    id: 5,
+    ar: "الدرس الخامس",
+    title: "Lesson Five — هَذَا (haadhaa)",
+    sub: 'The demonstrative pronoun <strong>هَذَا</strong> means "this".',
+    vocab: [
+      {ar:"هَذَا", tr:"haadhaa", en:"this (m.)"},
+      {ar:"هَذِهِ", tr:"haadhihi", en:"this (f.)"},
+      {ar:"هَؤُلَاءِ", tr:"haa'ulaa'i", en:"these"},
+      {ar:"عَنْ", tr:"'an", en:"about / from"},
+      {ar:"أَبُو", tr:"aboo", en:"father of …"},
+      {ar:"أَبٌ", tr:"abun", en:"a father"}
+    ],
+    grammar: [
+      {
+        title:"A. Demonstrative pronoun",
+        html:`<div class="example"><div class="arabic">هَذَا بَيْتٌ</div><div class="translit">haadhaa baytun</div><div class="english">This is a house.</div></div>
+        <div class="example"><div class="arabic">هَذِهِ مَدِينَةٌ</div><div class="translit">haadhihi madeenatun</div><div class="english">This is a city.</div></div>`
+      },
+      {
+        title:"B. Demonstrative as subject",
+        html:`<p><span class="arabic">هَذَا</span> can be the subject of a nominal sentence with a definite predicate:</p>
+        <div class="example"><div class="arabic">هَذَا الْبَيْتُ كَبِيرٌ</div><div class="translit">haadhaa al-baytu kabeerun</div><div class="english">This house is big.</div></div>`
+      },
+      {
+        title:"C. Plural forms",
+        html:`<p><span class="arabic">هَؤُلَاءِ</span> (haa'ulaa'i) = "these".</p>
+        <div class="example"><div class="arabic">هَؤُلَاءِ طُلَّابٌ</div><div class="translit">haa'ulaa'i tullaabun</div><div class="english">These are students.</div></div>`
+      },
+      {
+        title:"D. Preposition عَنْ ('an)",
+        html:`<p><span class="arabic">عَنْ</span> means "about / from" and governs the genitive.</p>
+        <div class="example"><div class="arabic">سَأَلْتُ عَنِ الْكِتَابِ</div><div class="translit">sa'altu 'ani al-kitaabi</div><div class="english">I asked about the book.</div></div>`
+      },
+      {
+        title:"E. Relatives of أَبُو (aboo)",
+        html:`<p><span class="arabic">أَبُو</span> is a "five nouns" form; it loses the <em>waw</em> when possessive:</p>
+        <div class="example"><div class="arabic">أَبُو مُحَمَّدٍ</div><div class="translit">aboo Muhammadin</div><div class="english">the father of Muhammad</div></div>`
+      }
+    ],
+    drills: [
+      {q:"مَا هَذَا؟", tr:"maa haadhaa?", a:"هَذَا بَيْتٌ.", atr:"haadhaa baytun.", en:"What is this? — This is a house."},
+      {q:"هَلْ هَذِهِ مَدِينَةٌ؟", tr:"hal haadhihi madeenatun?", a:"نَعَمْ، هَذِهِ مَدِينَةٌ.", atr:"na'am, haadhihi madeenatun.", en:"Is this a city? — Yes, this is a city."}
+    ],
+    examples: [
+      {ar:"هَذَا بَيْتٌ", tr:"haadhaa baytun", en:"This is a house."},
+      {ar:"هَذِهِ مَدِينَةٌ", tr:"haadhihi madeenatun", en:"This is a city."},
+      {ar:"هَؤُلَاءِ طُلَّابٌ", tr:"haa'ulaa'i tullaabun", en:"These are students."}
+    ]
+  },
+  {
+    id: 6,
+    ar: "الدرس السادس",
+    title: "Lesson Six — كَانَ (kaana)",
+    sub: 'The verb <strong>كَانَ</strong> means "was / to be" and is the classical exception to the present-tense omission of "to be".',
+    vocab: [
+      {ar:"كَانَ", tr:"kaana", en:"he was"},
+      {ar:"كَانَتْ", tr:"kaanat", en:"she was"},
+      {ar:"كَانُوا", tr:"kaanoo", en:"they were"},
+      {ar:"قَالَ", tr:"qaala", en:"he said"},
+      {ar:"لِـ", tr:"li-", en:"to / for"},
+      {ar:"قَبْلَ", tr:"qabla", en:"before"},
+      {ar:"بَعْدَ", tr:"ba'da", en:"after"}
+    ],
+    grammar: [
+      {
+        title:"A. Perfect tense of كَانَ",
+        html:`<div class="example"><div class="arabic">كَانَ الطَّالِبُ فِي الْفَصْلِ</div><div class="translit">kaana at-taalibu fil-fasli</div><div class="english">The student was in the classroom.</div></div>`
+      },
+      {
+        title:"B. Predicate of كَانَ",
+        html:`<p><span class="arabic">كَانَ</span> makes its subject nominative and its predicate <strong>accusative</strong>.</p>
+        <div class="example"><div class="arabic">كَانَ الْبَيْتُ كَبِيرًا</div><div class="translit">kaana al-baytu kabeeran</div><div class="english">The house was big.</div></div>`
+      },
+      {
+        title:"C. Adverbs (zarf)",
+        html:`<p>Time and place adverbs such as <span class="arabic">قَبْلَ</span> and <span class="arabic">بَعْدَ</span> are accusative.</p>
+        <div class="example"><div class="arabic">كَانَ قَبْلَ الدَّرْسِ</div><div class="translit">kaana qabla ad-darsi</div><div class="english">It was before the lesson.</div></div>`
+      },
+      {
+        title:"D. Verb قَالَ (qaala)",
+        html:`<div class="example"><div class="arabic">قَالَ الْمُدَرِّسُ</div><div class="translit">qaala al-mudarrisu</div><div class="english">The teacher said.</div></div>`
+      },
+      {
+        title:"E. Preposition لِـ (li-)",
+        html:`<div class="example"><div class="arabic">الْكِتَابُ لِلطَّالِبِ</div><div class="translit">al-kitaabu lit-taalibi</div><div class="english">The book is for the student.</div></div>`
+      },
+      {
+        title:"F. Conjunction إِنْ (in)",
+        html:`<p><span class="arabic">إِنْ</span> means "if"; not to be confused with <span class="arabic">إِنَّ</span> "indeed".</p>`
+      }
+    ],
+    drills: [
+      {q:"أَيْنَ كَانَ الطَّالِبُ؟", tr:"ayna kaana at-taalibu?", a:"كَانَ الطَّالِبُ فِي الْفَصْلِ.", atr:"kaana at-taalibu fil-fasli.", en:"Where was the student? — The student was in the classroom."},
+      {q:"هَلْ كَانَ الْبَيْتُ كَبِيرًا؟", tr:"hal kaana al-baytu kabeeran?", a:"نَعَمْ، كَانَ الْبَيْتُ كَبِيرًا.", atr:"na'am, kaana al-baytu kabeeran.", en:"Was the house big? — Yes, the house was big."}
+    ],
+    examples: [
+      {ar:"كَانَ الطَّالِبُ فِي الْفَصْلِ", tr:"kaana at-taalibu fil-fasli", en:"The student was in the classroom."},
+      {ar:"كَانَ الْبَيْتُ كَبِيرًا", tr:"kaana al-baytu kabeeran", en:"The house was big."},
+      {ar:"قَالَ الْمُدَرِّسُ", tr:"qaala al-mudarrisu", en:"The teacher said."}
+    ]
+  },
+  {
+    id: 7,
+    ar: "الدرس السابع",
+    title: "Lesson Seven — الَّذِي (alladhee)",
+    sub: 'The relative pronoun <strong>الَّذِي</strong> means "who / which / that".',
+    vocab: [
+      {ar:"الَّذِي", tr:"alladhee", en:"who / which / that (m.)"},
+      {ar:"الَّتِي", tr:"allatee", en:"who / which / that (f.)"},
+      {ar:"الَّذِينَ", tr:"alladheena", en:"those who (m. pl.)"},
+      {ar:"اللَّاتِي", tr:"allaatee", en:"those who (f. pl.)"},
+      {ar:"مُعَلِّمٌ", tr:"mu'allimun", en:"a teacher"},
+      {ar:"مُعَلِّمُونَ", tr:"mu'allimoona", en:"teachers"},
+      {ar:"مُعَلِّمَاتٌ", tr:"mu'allimaatun", en:"female teachers"}
+    ],
+    grammar: [
+      {
+        title:"A. Definite relative clauses",
+        html:`<div class="example"><div class="arabic">الطَّالِبُ الَّذِي فِي الْفَصْلِ</div><div class="translit">at-taalibu alladhee fil-fasli</div><div class="english">the student who is in the classroom</div></div>`
+      },
+      {
+        title:"B. Indefinite relative clauses",
+        html:`<p>Indefinite nouns take a relative clause without <span class="arabic">الَّذِي</span>:</p>
+        <div class="example"><div class="arabic">رَأَيْتُ طَالِبًا فِي الْفَصْلِ</div><div class="translit">ra'aytu taaliban fil-fasli</div><div class="english">I saw a student in the classroom.</div></div>`
+      },
+      {
+        title:"C. Plurals",
+        html:`<p>Sound masculine: <span class="arabic">مُعَلِّمُونَ</span> · Sound feminine: <span class="arabic">مُعَلِّمَاتٌ</span> · Broken: <span class="arabic">كُتُبٌ</span> (books).</p>`
+      },
+      {
+        title:"D. Plural forms of الَّذِي",
+        html:`<p><span class="arabic">الَّذِينَ</span> (m. pl.) and <span class="arabic">اللَّاتِي</span> (f. pl.).</p>`
+      },
+      {
+        title:"E. Plural forms of كَانَ",
+        html:`<div class="example"><div class="arabic">كَانُوا فِي الْفَصْلِ</div><div class="translit">kaanoo fil-fasli</div><div class="english">They were in the classroom.</div></div>`
+      }
+    ],
+    drills: [
+      {q:"مَنِ الَّذِي فِي الْفَصْلِ؟", tr:"mani alladhee fil-fasli?", a:"الطَّالِبُ الَّذِي فِي الْفَصْلِ.", atr:"at-taalibu alladhee fil-fasli.", en:"Who is the one in the classroom? — The student who is in the classroom."},
+      {q:"هَلْ كَانُوا فِي الْفَصْلِ؟", tr:"hal kaanoo fil-fasli?", a:"نَعَمْ، كَانُوا فِي الْفَصْلِ.", atr:"na'am, kaanoo fil-fasli.", en:"Were they in the classroom? — Yes, they were in the classroom."}
+    ],
+    examples: [
+      {ar:"الطَّالِبُ الَّذِي فِي الْفَصْلِ", tr:"at-taalibu alladhee fil-fasli", en:"the student who is in the classroom"},
+      {ar:"الَّذِينَ آمَنُوا", tr:"alladheena aamanoo", en:"those who believed"},
+      {ar:"كَانُوا فِي الْفَصْلِ", tr:"kaanoo fil-fasli", en:"They were in the classroom."}
+    ]
+  },
+  {
+    id: 8,
+    ar: "الدرس الثامن",
+    title: "Lesson Eight — لَيْسَ (laysa)",
+    sub: 'The verb <strong>لَيْسَ</strong> means "is not / are not" and negates nominal sentences.',
+    vocab: [
+      {ar:"لَيْسَ", tr:"laysa", en:"is not"},
+      {ar:"لَسْتُ", tr:"lastu", en:"I am not"},
+      {ar:"لَسْنَا", tr:"lasnaa", en:"we are not"},
+      {ar:"لَيْسَتْ", tr:"laysat", en:"she is not"},
+      {ar:"لَيْسُوا", tr:"laysoo", en:"they are not"},
+      {ar:"كُلُّ", tr:"kullu", en:"every / all"},
+      {ar:"شَيْءٌ", tr:"shay'un", en:"a thing"},
+      {ar:"مَا", tr:"maa", en:"not (negation)"}
+    ],
+    grammar: [
+      {
+        title:"A. Singular forms of لَيْسَ",
+        html:`<div class="example"><div class="arabic">لَيْسَ الْبَيْتُ كَبِيرًا</div><div class="translit">laysa al-baytu kabeeran</div><div class="english">The house is not big.</div></div>`
+      },
+      {
+        title:"B. Subject and predicate of لَيْسَ",
+        html:`<p>Like <span class="arabic">كَانَ</span>, <span class="arabic">لَيْسَ</span> makes its predicate accusative.</p>`
+      },
+      {
+        title:"C. The noun كُلّ (kull)",
+        html:`<div class="example"><div class="arabic">كُلُّ الطُّلَّابِ فِي الْفَصْلِ</div><div class="translit">kullu at-tullaabi fil-fasli</div><div class="english">All the students are in the classroom.</div></div>`
+      },
+      {
+        title:"D. Plural forms of قَالَ",
+        html:`<div class="example"><div class="arabic">قَالُوا</div><div class="translit">qaaloo</div><div class="english">they said</div></div>`
+      },
+      {
+        title:"E. Verb–subject agreement",
+        html:`<p>The verb agrees with the subject in gender and number, but the verb normally comes first in verbal sentences.</p>`
+      },
+      {
+        title:"F. Interrogative أَ (a-)",
+        html:`<div class="example"><div class="arabic">أَلَيْسَ الْبَيْتُ كَبِيرًا؟</div><div class="translit">a-laysa al-baytu kabeeran?</div><div class="english">Is the house not big?</div></div>`
+      },
+      {
+        title:"G. Plural forms of لَيْسَ",
+        html:`<p><span class="arabic">لَسْنَا</span> (we are not), <span class="arabic">لَيْسُوا</span> (they are not).</p>`
+      },
+      {
+        title:"H. Negating the perfect with مَا",
+        html:`<div class="example"><div class="arabic">مَا كَانَ الْبَيْتُ كَبِيرًا</div><div class="translit">maa kaana al-baytu kabeeran</div><div class="english">The house was not big.</div></div>`
+      }
+    ],
+    drills: [
+      {q:"هَلِ الْبَيْتُ كَبِيرٌ؟", tr:"hal al-baytu kabeerun?", a:"لَا، لَيْسَ الْبَيْتُ كَبِيرًا.", atr:"laa, laysa al-baytu kabeeran.", en:"Is the house big? — No, the house is not big."},
+      {q:"أَلَسْتَ طَالِبًا؟", tr:"a-lasta taaliban?", a:"بَلَى، أَنَا طَالِبٌ.", atr:"balaa, ana taalibun.", en:"Are you not a student? — Yes, I am a student."}
+    ],
+    examples: [
+      {ar:"لَيْسَ الْبَيْتُ كَبِيرًا", tr:"laysa al-baytu kabeeran", en:"The house is not big."},
+      {ar:"كُلُّ الطُّلَّابِ فِي الْفَصْلِ", tr:"kullu at-tullaabi fil-fasli", en:"All the students are in the classroom."},
+      {ar:"مَا كَانَ الْبَيْتُ كَبِيرًا", tr:"maa kaana al-baytu kabeeran", en:"The house was not big."}
+    ]
+  }
+];
+
+/* ------------------------------------------------------------------
+   STATE + STORAGE
+------------------------------------------------------------------- */
+const STORAGE_KEY = "arabic2_kiu_progress_v1";
+let state = {
+  current: 0,
+  tab: "vocab",
+  seen: {}
+};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) state = Object.assign(state, JSON.parse(raw));
+  }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ------------------------------------------------------------------
+   RENDER HELPERS
+------------------------------------------------------------------- */
+const $ = (sel) => document.querySelector(sel);
+const el = (tag, cls, html) => {
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined) n.innerHTML = html;
+  return n;
+};
+
+function lessonSeen(id){
+  state.seen[id] = true;
+  saveState();
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = LESSONS.length;
+  const done = Object.keys(state.seen).length;
+  const pct = Math.round((done / total) * 100);
+  $("#progressText").textContent = pct + "%";
+  $("#progressBar").style.width = pct + "%";
+}
+
+/* ------------------------------------------------------------------
+   SIDEBAR
+------------------------------------------------------------------- */
+function renderNav(){
+  const nav = $("#lessonNav");
+  nav.innerHTML = "";
+  LESSONS.forEach((lesson, i) => {
+    const btn = el("button", i === state.current ? "active" : "");
+    btn.innerHTML = `<span class="num">${lesson.id}</span><span>${lesson.title.replace("Lesson ", "L")}</span>`;
+    btn.addEventListener("click", () => {
+      state.current = i;
+      state.tab = "vocab";
+      saveState();
+      renderAll();
+    });
+    nav.appendChild(btn);
+  });
+}
+
+/* ------------------------------------------------------------------
+   HERO + PANELS
+------------------------------------------------------------------- */
+function renderHero(){
+  const l = LESSONS[state.current];
+  $("#heroAr").textContent = l.ar;
+  $("#heroTitle").textContent = l.title;
+  $("#heroSub").innerHTML = l.sub;
+}
+
+function renderTabs(){
+  document.querySelectorAll("#tabs button").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === state.tab);
+  });
+  document.querySelectorAll(".panel").forEach(p => {
+    p.classList.toggle("active", p.id === "panel-" + state.tab);
+  });
+}
+
+function renderVocab(){
+  const l = LESSONS[state.current];
+  const panel = $("#panel-vocab");
+  panel.innerHTML = "";
+
+  const card = el("div", "card");
+  card.appendChild(el("h3", "", "Vocabulary — <span style='font-weight:400;color:var(--muted)'>al-mufradaat · المفردات</span>"));
+  const grid = el("div", "vocab-grid");
+
+  l.vocab.forEach(v => {
+    const item = el("div", "vocab");
+    item.innerHTML = `<div class="ar">${v.ar}</div>
+                      <div class="tr">${v.tr}</div>
+                      <div class="en">${v.en}</div>`;
+    grid.appendChild(item);
+  });
+
+  card.appendChild(grid);
+  panel.appendChild(card);
+}
+
+function renderGrammar(){
+  const l = LESSONS[state.current];
+  const panel = $("#panel-grammar");
+  panel.innerHTML = "";
+
+  l.grammar.forEach(g => {
+    const card = el("div", "card");
+    card.appendChild(el("h3", "", g.title));
+    card.appendChild(el("div", "", g.html));
+    panel.appendChild(card);
+  });
+}
+
+function renderDrills(){
+  const l = LESSONS[state.current];
+  const panel = $("#panel-drills");
+  panel.innerHTML = "";
+
+  const card = el("div", "card");
+  card.appendChild(el("h3", "", "Dialogue drills — at-tadreebaat · التدريبات"));
+  card.appendChild(el("p", "", "Read each question aloud, then reveal the answer to check yourself."));
+
+  l.drills.forEach(d => {
+    const box = el("div", "drill");
+    box.innerHTML = `
+      <div class="q"><span class="arabic" style="font-size:1.25rem">${d.q}</span> <span style="color:var(--muted);font-style:italic">(${d.tr})</span></div>
+      <button class="reveal">Show answer</button>
+      <div class="a">
+        <div class="arabic" style="font-size:1.25rem">${d.a}</div>
+        <div style="font-style:italic;color:var(--muted);font-size:.82rem">${d.atr}</div>
+        <div style="font-size:.88rem">${d.en}</div>
+      </div>`;
+    const btn = box.querySelector(".reveal");
+    const ans = box.querySelector(".a");
+    btn.addEventListener("click", () => {
+      ans.classList.toggle("show");
+      btn.textContent = ans.classList.contains("show") ? "Hide answer" : "Show answer";
+    });
+    card.appendChild(box);
+  });
+
+  panel.appendChild(card);
+}
+
+function renderExamples(){
+  const l = LESSONS[state.current];
+  const panel = $("#panel-examples");
+  panel.innerHTML = "";
+
+  const card = el("div", "card");
+  card.appendChild(el("h3", "", "Examples — amthilah · أمثلة"));
+  l.examples.forEach(ex => {
+    const box = el("div", "example");
+    box.innerHTML = `<div class="arabic">${ex.ar}</div>
+                     <div class="translit">${ex.tr}</div>
+                     <div class="english">${ex.en}</div>`;
+    card.appendChild(box);
+  });
+  panel.appendChild(card);
+}
+
+/* ------------------------------------------------------------------
+   RENDER ALL
+------------------------------------------------------------------- */
+function renderAll(){
+  renderNav();
+  renderHero();
+  renderTabs();
+  renderVocab();
+  renderGrammar();
+  renderDrills();
+  renderExamples();
+  lessonSeen(LESSONS[state.current].id);
+}
+
+/* ------------------------------------------------------------------
+   EVENTS
+------------------------------------------------------------------- */
+document.querySelectorAll("#tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.tab = btn.dataset.tab;
+    saveState();
+    renderTabs();
+  });
+});
+
+$("#btnRandom").addEventListener("click", () => {
+  const all = LESSONS.flatMap(l => l.vocab.map(v => ({...v, lesson: l.title})));
+  const pick = all[Math.floor(Math.random() * all.length)];
+  alert(`🎲 Random word\n\n${pick.ar}\n${pick.tr}\n→ ${pick.en}\n\n(${pick.lesson})`);
+});
+
+$("#btnReset").addEventListener("click", () => {
+  if(confirm("Reset all study progress?")){
+    state = {current: 0, tab: "vocab", seen: {}};
+    saveState();
+    renderAll();
+  }
+});
+
+/* ------------------------------------------------------------------
+   INIT
+------------------------------------------------------------------- */
+loadState();
+renderAll();
+updateProgress();
+</script>
+</body>
+</html>
